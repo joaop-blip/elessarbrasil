@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elessar — Engenharia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}:root{--bg:#09090b;--surface:#111113;--border:#1e1e22;--border-focus:#F59E0B;--text:#fafafa;--text-secondary:#71717a;--accent:#F59E0B;--accent-dim:rgba(245,158,11,0.08);--radius:8px}html{scroll-behavior:smooth}body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999}.container{max-width:620px;margin:0 auto;padding:80px 24px 120px}.logo{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:64px;display:flex;align-items:center;gap:10px}.logo::before{content:'';width:8px;height:8px;background:var(--accent);border-radius:50%;animation:pulse 2.5s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}h1{font-size:clamp(32px,5vw,44px);font-weight:600;line-height:1.15;letter-spacing:-0.03em;margin-bottom:28px}h1 span{color:var(--accent)}.subtitle{font-size:17px;line-height:1.7;color:var(--text-secondary);margin-bottom:16px;max-width:520px}.details{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-secondary);margin-bottom:56px;padding:16px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:24px}.details span{color:var(--text);opacity:0.6}form{display:flex;flex-direction:column;gap:20px}label{display:flex;flex-direction:column;gap:6px}label .label-text{font-size:13px;font-weight:500;color:var(--text)}input,textarea,select{font-family:'Inter',sans-serif;font-size:15px;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);transition:border-color 0.2s,box-shadow 0.2s;outline:none;width:100%}input:focus,textarea:focus,select:focus{border-color:var(--border-focus);box-shadow:0 0 0 3px var(--accent-dim)}input::placeholder,textarea::placeholder{color:#3f3f46}textarea{resize:vertical;min-height:100px}select{appearance:none;padding-right:44px;cursor:pointer}button[type="submit"]{font-family:'Inter',sans-serif;font-size:15px;font-weight:600;padding:14px 32px;background:var(--accent);color:#09090b;border:none;border-radius:var(--radius);cursor:pointer;transition:opacity 0.2s,transform 0.1s;margin-top:12px}button[type="submit"]:hover{opacity:0.9}button[type="submit"]:active{transform:scale(0.98)}button[type="submit"]:disabled{opacity:0.5;cursor:not-allowed}.footer-note{font-size:12px;color:var(--text-secondary);margin-top:8px;text-align:center}.success-message{display:none;text-align:center;padding:80px 0}.success-message.show{display:block}.success-message h2{font-size:28px;font-weight:600;margin-bottom:16px}.success-message p{color:var(--text-secondary);font-size:16px;line-height:1.6}.form-wrapper.hidden{display:none}@media(max-width:480px){.container{padding:48px 20px 80px}.details{flex-direction:column;gap:12px}}</style>
+</head>
+<body>
+<div class="container">
+<div class="logo">Elessar</div>
+<div class="form-wrapper" id="formWrapper">
+<h1>Tecnologia para alçar<br><span>os melhores ao poder.</span></h1>
+<p class="subtitle">Estamos montando um time pequeno de engenheiros excepcionais para construir infraestrutura política. Stealth.</p>
+<div class="details"><span>Brasil, presencial</span><span>Equity + compensação</span><span>Founding team</span></div>
+<form id="recruitForm" method="POST">
+<input type="hidden" name="_captcha" value="false" />
+<input type="hidden" name="_template" value="table" />
+<label><span class="label-text">Nome</span><input type="text" name="nome" placeholder="Como te chamam" required /></label>
+<label><span class="label-text">Email</span><input type="email" name="email" placeholder="seu@email.com" required /></label>
+<label><span class="label-text">WhatsApp</span><input type="tel" name="whatsapp" placeholder="+55 11 99999-9999" /></label>
+<label><span class="label-text">LinkedIn</span><input type="url" name="linkedin" placeholder="https://linkedin.com/in/..." /></label>
+<label><span class="label-text">GitHub ou Portfolio</span><input type="url" name="github" placeholder="https://github.com/..." /></label>
+<label><span class="label-text">Stack principal</span>
+<select name="stack"><option value="" disabled selected>Selecione</option><option value="fullstack">Full-Stack (Python + React/Next)</option><option value="backend">Backend (Python / Go / Rust)</option><option value="frontend">Frontend (React / Next.js)</option><option value="data">Data / ML / AI</option><option value="infra">Infra / DevOps / Platform</option><option value="mobile">Mobile (React Native / Flutter)</option><option value="outro">Outro</option></select>
+</label>
+<label><span class="label-text">O que te faz excepcional?</span><textarea name="diferencial" placeholder="..." rows="3"></textarea></label>
+<button type="submit" id="submitBtn">Enviar</button>
+<p class="footer-note">Respondemos em 48h para quem avança.</p>
+</form>
+</div>
+<div class="success-message" id="successMessage"><h2>Recebido.</h2><p>Se o que você constrói é real, a gente conversa em breve.</p></div>
+</div>
+<script>
+const form=document.getElementById('recruitForm'),wrapper=document.getElementById('formWrapper'),success=document.getElementById('successMessage'),submitBtn=document.getElementById('submitBtn');form.addEventListener('submit',async e=>{e.preventDefault();submitBtn.disabled=true;submitBtn.textContent='Enviando...';const fd=new FormData(form);const data=Object.fromEntries(fd.entries());try{const r=await fetch('https://formsubmit.co/ajax/joaop@missao.org.br',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});if(r.ok){wrapper.classList.add('hidden');success.classList.add('show')}else throw new Error('fail')}catch(err){submitBtn.disabled=false;submitBtn.textContent='Enviar';alert('Erro ao enviar. Tente novamente.')}});
+</script>
+</body>
+</html>
